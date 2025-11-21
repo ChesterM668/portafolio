@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concordia // Atlas Galáctico</title>
+
+  <!-- Fuente consola futurista -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Tu tema principal -->
+  <link rel="stylesheet" href="concordia-db1.css">
+
+  <!-- Estilos específicos del mapa galáctico -->
+  <style>
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+
+    .galactic-map-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .galactic-map-wrapper {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(69, 225, 255, 0.3);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0, transparent 48%),
+        radial-gradient(circle at 20% 20%, rgba(69, 225, 255, 0.24) 0, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(111, 66, 193, 0.35) 0, transparent 60%),
+        #02040a;
+      box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(69, 225, 255, 0.25);
+      padding: 1rem;
+      min-height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .galactic-map {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0, #45e1ff 8%, #05111f 50%, #000000 100%);
+      box-shadow:
+        0 0 45px rgba(69, 225, 255, 0.6),
+        0 0 85px rgba(0, 0, 0, 1);
+      isolation: isolate;
+    }
+
+    /* Brazos espirales simulados */
+    .galactic-map::before,
+    .galactic-map::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        conic-gradient(
+          from 0deg,
+          rgba(69, 225, 255, 0.0),
+          rgba(69, 225, 255, 0.25),
+          rgba(255, 255, 255, 0.1),
+          rgba(69, 225, 255, 0.0) 55%,
+          rgba(69, 225, 255, 0.0)
+        );
+      mix-blend-mode: screen;
+      opacity: 0.75;
+      animation: spin-slow 60s linear infinite;
+    }
+
+    .galactic-map::after {
+      background:
+        conic-gradient(
+          from 180deg,
+          rgba(156, 227, 255, 0.0),
+          rgba(156, 227, 255, 0.3),
+          rgba(255, 255, 255, 0.15),
+          rgba(156, 227, 255, 0.0) 55%,
+          rgba(156, 227, 255, 0.0)
+        );
+      animation-direction: reverse;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Estrellas de fondo */
+    .galactic-map-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.7) 0, transparent 55%),
+        radial-gradient(circle, rgba(255,255,255,0.6) 0, transparent 55%),
+        radial-gradient(circle, rgba(255,255,255,0.5) 0, transparent 55%);
+      background-size: 2px 2px, 1px 1px, 1px 1px;
+      background-position:
+        10% 20%,
+        70% 40%,
+        30% 80%;
+      opacity: 0.8;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Sectores interactivos */
+    .sector-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle, #ffffff 0, #45e1ff 40%, transparent 100%);
+      box-shadow: 0 0 10px rgba(69, 225, 255, 0.9);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      z-index: 2;
+    }
+
+    .sector-dot:hover {
+      transform: translate(-50%, -50%) scale(1.15);
+      box-shadow:
+        0 0 14px rgba(69, 225, 255, 1),
+        0 0 22px rgba(69, 225, 255, 0.8);
+    }
+
+    .sector-dot.active {
+      box-shadow:
+        0 0 16px rgba(255, 255, 255, 1),
+        0 0 26px rgba(69, 225, 255, 1);
+      outline: 2px solid rgba(255, 255, 255, 0.5);
+      outline-offset: 2px;
+    }
+
+    .sector-label {
+      position: absolute;
+      font-size: 0.65rem;
+      color: var(--text-main, #e9f5ff);
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Posiciones aproximadas de sectores */
+    .sector-dot[data-sector="A1"] { top: 35%; left: 60%; }
+    .sector-label[data-sector="A1"] { top: 31%; left: 62%; }
+
+    .sector-dot[data-sector="B3"] { top: 55%; left: 30%; }
+    .sector-label[data-sector="B3"] { top: 59%; left: 32%; }
+
+    .sector-dot[data-sector="C0"] { top: 48%; left: 50%; }
+    .sector-label[data-sector="C0"] { top: 44%; left: 50%; }
+
+    .sector-dot[data-sector="D2"] { top: 20%; left: 35%; }
+    .sector-label[data-sector="D2"] { top: 17%; left: 37%; }
+
+    .sector-dot[data-sector="E4"] { top: 72%; left: 72%; }
+    .sector-label[data-sector="E4"] { top: 76%; left: 74%; }
+
+    /* Panel de info de sector */
+    .sector-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sector-meta .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.1rem 0;
+      border-bottom: 1px solid rgba(21, 31, 51, 0.7);
+    }
+
+    .sector-meta .row span:first-child {
+      color: #6c7a95;
+      margin-right: 0.5rem;
+    }
+
+    .sector-highlight {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .sector-warning {
+      font-size: 0.75rem;
+      color: var(--warn, #ffb74d);
+    }
+
+    @media (max-width: 980px) {
+      .atlas-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="db-header">
+  <div class="db-header-left">
+    <span class="db-logo">CONCORDIA<span class="accent">.INC</span></span>
+    <span class="db-subtitle">ATLAS GALÁCTICO // MAPA HOLOGRÁFICO</span>
+  </div>
+  <div class="db-header-right">
+    <span class="db-status-tag online">MÓDULO: ATLAS-CHRONOS</span>
+    <span class="db-status-tag">MODO: VISUALIZACIÓN</span>
+  </div>
+</header>
+
+<main class="db-shell">
+
+  <section class="db-main">
+    <div class="db-breadcrumb">
+      <span>RAÍZ /</span>
+      <span>ARCHIVO PLANETARIO /</span>
+      <span class="accent">ATLAS GALÁCTICO</span>
+      <span class="db-id" id="sector-id-label">SECTOR SELECCIONADO: C0</span>
+    </div>
+
+    <div class="atlas-layout">
+
+      <!-- Panel mapa galáctico holográfico -->
+      <section class="db-panel galactic-map-panel">
+        <h1 class="db-panel-title">MAPA GALÁCTICO // VISTA SUPERIOR</h1>
+        <p class="db-panel-text">
+          Proyección holográfica aproximada de la galaxia registrada por Concordia.
+          Los sectores marcados representan nodos estratégicos de observación,
+          tránsito o riesgo. Selecciona un sector para acceder a su resumen.
+        </p>
+
+        <div class="galactic-map-wrapper">
+          <div class="galactic-map">
+            <div class="galactic-map-stars"></div>
+
+            <!-- Sectores interactivos -->
+            <div class="sector-dot active" data-sector="C0"></div>
+            <div class="sector-label" data-sector="C0">C0</div>
+
+            <div class="sector-dot" data-sector="A1"></div>
+            <div class="sector-label" data-sector="A1">A1</div>
+
+            <div class="sector-dot" data-sector="B3"></div>
+            <div class="sector-label" data-sector="B3">B3</div>
+
+            <div class="sector-dot" data-sector="D2"></div>
+            <div class="sector-label" data-sector="D2">D2</div>
+
+            <div class="sector-dot" data-sector="E4"></div>
+            <div class="sector-label" data-sector="E4">E4</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel info del sector -->
+      <section class="db-panel">
+        <h2 class="db-section-title">INFORMACIÓN DE SECTOR</h2>
+        <h1 class="db-panel-title" id="sector-title">SECTOR CENTRAL C0</h1>
+        <p class="db-panel-text" id="sector-description">
+          Región central galáctica con alta densidad estelar y fuerte emisión en múltiples
+          longitudes de onda. Considerada zona crítica por su actividad gravitacional
+          y presencia probable de agujero negro supermasivo.
+        </p>
+
+        <div class="sector-meta" id="sector-meta">
+          <!-- Rellenado por JS -->
+        </div>
+
+        <div style="margin-top: 0.8rem;">
+          <div class="sector-highlight" id="sector-highlight">
+            Recomendación Concordia: acceso restringido a sondas automatizadas de alto blindaje.
+          </div>
+          <div class="sector-warning" id="sector-warning">
+            Nivel de riesgo estimado: ALTO. No autorizado para tránsito civil.
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<footer class="db-footer">
+  <span>© 2025 Concordia Inc. // Módulo Atlas Galáctico</span>
+  <span>Vista: <span class="accent">MAPA HOLOGRÁFICO</span></span>
+</footer>
+
+<script>
+  // Datos de sectores en el universo de Concordia
+  const sectorData = {
+    "C0": {
+      title: "SECTOR CENTRAL C0",
+      description:
+        "Región central galáctica con alta densidad estelar, fuertes campos gravitacionales y emisiones extremas. Se asume la presencia de un agujero negro supermasivo y núcleos estelares envejecidos.",
+      meta: [
+        ["Tipo de región", "Núcleo galáctico"],
+        ["Densidad estelar", "Muy alta"],
+        ["Población conocida", "0 asentamientos estables"],
+        ["Interés científico", "Máximo (astrofísica, gravedad extrema)"]
+      ],
+      highlight:
+        "Recomendación Concordia: acceso restringido a sondas automatizadas con blindaje reforzado.",
+      warning:
+        "Nivel de riesgo estimado: ALTO. No autorizado para tránsito civil ni colonización."
+    },
+    "A1": {
+      title: "SECTOR A1 // BRAZO INTERIOR",
+      description:
+        "Zona ubicada en el brazo espiral interior. Presenta múltiples estrellas de tipo F, G y K con discos protoplanetarios activos y candidatos a sistemas habitables.",
+      meta: [
+        ["Tipo de región", "Brazo espiral interior"],
+        ["Densidad estelar", "Alta"],
+        ["Mundos candidatos", "12 preseleccionados"],
+        ["Interés científico", "Muy alto (formación planetaria)"]
+      ],
+      highlight:
+        "Recomendación Concordia: prioridad para observación remota y misiones de reconocimiento no tripuladas.",
+      warning:
+        "Riesgo moderado. Se requiere autorización Custodio para misiones tripuladas."
+    },
+    "B3": {
+      title: "SECTOR B3 // CORREDOR EXTERIOR",
+      description:
+        "Región relativamente despejada que funciona como corredor de tránsito entre brazos espirales. Menor densidad estelar, ideal para rutas interestelares de largo alcance.",
+      meta: [
+        ["Tipo de región", "Corredor interestelar"],
+        ["Densidad estelar", "Baja"],
+        ["Nodos de navegación", "Múltiples puntos de salto seguros"],
+        ["Interés estratégico", "Elevado (logística y rutas)"]
+      ],
+      highlight:
+        "Recomendación Concordia: sector recomendado para establecer rutas de transporte y relés de comunicación.",
+      warning:
+        "Riesgo bajo. Peligros principales: radiación de fondo y objetos errantes."
+    },
+    "D2": {
+      title: "SECTOR D2 // NUBE MOLECULAR",
+      description:
+        "Concentración de gas y polvo frío donde se forman nuevas estrellas. Alta opacidad en espectro visible pero gran riqueza en líneas de emisión moleculares.",
+      meta: [
+        ["Tipo de región", "Nube molecular gigante"],
+        ["Densidad de gas", "Muy alta"],
+        ["Actividad", "Formación estelar en curso"],
+        ["Interés científico", "Crítico (origen de sistemas)"]
+      ],
+      highlight:
+        "Recomendación Concordia: observación desde distancia segura mediante sensores de radio e infrarrojo.",
+      warning:
+        "Riesgo variable. Presencia de ondas de choque, radiación intensa y turbulencias de gas."
+    },
+    "E4": {
+      title: "SECTOR E4 // BORDE EXTERIOR",
+      description:
+        "Zona periférica de la galaxia con baja densidad estelar. Hogar de cúmulos dispersos y objetos oscuros poco cartografiados.",
+      meta: [
+        ["Tipo de región", "Borde galáctico"],
+        ["Densidad estelar", "Muy baja"],
+        ["Señales detectadas", "Escasas, muchas sin clasificar"],
+        ["Interés científico", "Alto (materia oscura, estructura límite)"]
+      ],
+      highlight:
+        "Recomendación Concordia: útil para observatorios de fondo cósmico y experimentos de largo plazo.",
+      warning:
+        "Riesgo desconocido en ciertos subsectores. Cartografía incompleta."
+    }
+  };
+
+  const sectorDots = document.querySelectorAll(".sector-dot");
+  const sectorIdLabel = document.getElementById("sector-id-label");
+  const sectorTitleEl = document.getElementById("sector-title");
+  const sectorDescEl = document.getElementById("sector-description");
+  const sectorMetaEl = document.getElementById("sector-meta");
+  const sectorHighlightEl = document.getElementById("sector-highlight");
+  const sectorWarningEl = document.getElementById("sector-warning");
+
+  function renderSector(sectorId) {
+    const data = sectorData[sectorId];
+    if (!data) return;
+
+    // Actualizar encabezados
+    sectorIdLabel.textContent = `SECTOR SELECCIONADO: ${sectorId}`;
+    sectorTitleEl.textContent = data.title;
+    sectorDescEl.textContent = data.description;
+    sectorHighlightEl.textContent = data.highlight;
+    sectorWarningEl.textContent = data.warning;
+
+    // Tabla meta
+    sectorMetaEl.innerHTML = "";
+    data.meta.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<span>${label}</span><span>${value}</span>`;
+      sectorMetaEl.appendChild(row);
+    });
+  }
+
+  // Listeners de sectores
+  sectorDots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      const id = dot.dataset.sector;
+
+      // Actualizar estado activo
+      sectorDots.forEach(d => d.classList.remove("active"));
+      dot.classList.add("active");
+
+      renderSector(id);
+    });
+  });
+
+  // Render inicial (C0)
+  renderSector("C0");
+</script>
+
+</body>
+</html>

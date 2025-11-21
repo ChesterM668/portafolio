@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concordia // Archivo Planetario // Tierra</title>
+
+    <!-- Fuente tipo consola futurista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tierra2.css">
+
+</head>
+<body>
+
+    <!-- Header tipo consola -->
+    <header class="db-header">
+        <div class="db-header-left">
+            <span class="db-logo">CONCORDIA</span>
+            <span class="db-subtitle">ARCHIVO PLANETARIO</span>
+        </div>
+        <div class="db-header-right">
+            <span class="db-status-tag online">SISTEMA: EN LÍNEA</span>
+            <span class="db-status-tag">NODO: ATLAS-CHRONOS</span>
+        </div>
+    </header>
+
+    <main class="db-shell">
+        <!-- Sidebar: lista de cuerpos -->
+        <aside class="db-sidebar">
+            <div class="db-sidebar-title">OBJETOS REGISTRADOS</div>
+     <ul class="db-list">
+    <li class="db-list-item" data-planet="sol"><span class="code">SOL-00</span> Estrella primaria</li>
+    <li class="db-list-item active" data-planet="tierra"><span class="code">SOL-03</span> Tierra</li>
+    <li class="db-list-item" data-planet="venus"><span class="code">SOL-02</span> Venus</li>
+    <li class="db-list-item" data-planet="marte"><span class="code">SOL-04</span> Marte</li>
+</ul>
+
+<!-- Contenido dinámico -->
+<div id="planet-content">
+    <div class="planet-panel" id="sol" style="display:none;">
+        <h2>Sol</h2>
+        <p>Estrella primaria del sistema, fuente de energía y luz.</p>
+    </div>
+    <div class="planet-panel" id="tierra">
+        <h2>Tierra</h2>
+        <p>Nuestro hogar, único planeta conocido con vida.</p>
+    </div>
+    <div class="planet-panel" id="venus" style="display:none;">
+        <h2>Venus</h2>
+        <p>Planeta con atmósfera densa y temperaturas extremas.</p>
+    </div>
+    <div class="planet-panel" id="marte" style="display:none;">
+        <h2>Marte</h2>
+        <p>El planeta rojo, objetivo de futuras misiones humanas.</p>
+    </div>
+</div>
+
+
+            <div class="db-sidebar-block">
+                <div class="db-sidebar-title">RESUMEN RÁPIDO</div>
+                <ul class="db-meta-list">
+                    <li><span>CLASE:</span><span>Planeta rocoso</span></li>
+                    <li><span>ESTADO:</span><span>Habitable</span></li>
+                    <li><span>ATMÓSFERA:</span><span>N₂ / O₂</span></li>
+                    <li><span>OCÉANOS:</span><span>70.8% superficie</span></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Zona principal -->
+        <section class="db-main">
+
+            <!-- Breadcrumb / título -->
+            <div class="db-breadcrumb">
+                <a href="archivo-planetario.html"><span>RAÍZ</span></a>
+                <span>/</span>
+                <a href="sistema-solar.html"><span>SISTEMA SOLAR</span></a>
+                <span>/</span>
+                <a href="tierra-basededatos.html"><span class="accent">TIERRA</span></a>
+                <span class="db-id">ID: SOL-03</span>
+            </div>
+
+            <!-- Panel superior: descripción + holograma -->
+            <div class="db-grid db-grid-top">
+                <!-- Panel de datos descriptivos -->
+                <section class="db-panel">
+                    <h1 class="db-panel-title">TIERRA // SOL-03</h1>
+                    <p class="db-panel-text">
+                        Tercer planeta del sistema Sol-00 y único cuerpo confirmado con
+                        biosfera compleja activa. La combinación de atmósfera rica en oxígeno,
+                        agua en estado líquido y un campo magnético estable ha permitido el
+                        desarrollo de millones de especies y civilizaciones de alta complejidad.
+                    </p>
+
+                    <h2 class="db-section-title">FICHA PLANETARIA BÁSICA</h2>
+                    <div class="db-table">
+                        <div class="row">
+                            <span>Tipo</span><span>Terrestre / Habitable</span>
+                        </div>
+                        <div class="row">
+                            <span>Radio medio</span><span>≈ 6,371 km</span>
+                        </div>
+                        <div class="row">
+                            <span>Masa</span><span>5.97 × 10²⁴ kg</span>
+                        </div>
+                        <div class="row">
+                            <span>Periodo orbital</span><span>365.25 días</span>
+                        </div>
+                        <div class="row">
+                            <span>Periodo de rotación</span><span>23 h 56 min</span>
+                        </div>
+                        <div class="row">
+                            <span>Temperatura media</span><span>≈ 15 °C (superficie)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel holográfico -->
+                <section class="db-panel db-panel-holo">
+                    <h2 class="db-section-title">VISUALIZACIÓN HOLOGRÁFICA</h2>
+                    <div class="planet-holo">
+                        <div class="planet-orbit"></div>
+                        <div class="planet-core"></div>
+                        <div class="planet-glow"></div>
+                    </div>
+
+                    <div class="db-meter-group">
+                        <div class="db-meter">
+                            <span>ESTABILIDAD CLIMÁTICA</span>
+                            <div class="bar">
+                                <div class="fill warn" style="width: 68%;"></div>
+                            </div>
+                            <span class="value">68% // Riesgo moderado</span>
+                        </div>
+                        <div class="db-meter">
+                            <span>INTEGRIDAD BIÓSFERA</span>
+                            <div class="bar">
+                                <div class="fill good" style="width: 74%;"></div>
+                            </div>
+                            <span class="value">74% // En observación</span>
+                        </div>
+                        <div class="db-meter">
+                            <span>NIVEL TECNOLÓGICO CIVIL</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 82%;"></div>
+                            </div>
+                            <span class="value">82% // Era Antrocena inicial</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Panel inferior: características -->
+            <div class="db-grid db-grid-bottom">
+                <section class="db-panel">
+                    <h2 class="db-section-title">COMPONENTES CLAVE</h2>
+                    <ul class="db-bullets">
+                        <li><span class="tag">ATMÓSFERA</span> Mezcla de nitrógeno, oxígeno y trazas de otros gases; capa de ozono funcional que filtra radiación.</li>
+                        <li><span class="tag">OCÉANOS</span> Grandes masas de agua líquida que regulan el clima y alojan ecosistemas de alta diversidad.</li>
+                        <li><span class="tag">LITOSFERA</span> Placas tectónicas activas que reciclan materiales y generan relieve.</li>
+                        <li><span class="tag">BIODIVERSIDAD</span> Millones de especies que configuran redes ecológicas complejas.</li>
+                    </ul>
+                </section>
+
+                <section class="db-panel db-log">
+                    <h2 class="db-section-title">REGISTRO DE EVENTOS RECIENTES</h2>
+                    <div class="db-log-list">
+                        <div class="log-line">
+                            <span class="time">[ATX-25.191]</span>
+                            <span>Actualización de modelos climáticos globales.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.173]</span>
+                            <span>Incremento en iniciativas de restauración ecológica.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.160]</span>
+                            <span>Registro de nuevas especies descritas por observadores humanos.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.140]</span>
+                            <span>Concordia confirma estabilidad civilizatoria a corto plazo.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="db-footer">
+        <span>© 2025 Concordia Inc. // Módulo Atlas Chronos</span>
+        <span>Acceso nivel: <span class="accent">CUSTODIO-β</span></span>
+    </footer>
+
+    <script>
+    const items = document.querySelectorAll('.db-list-item');
+    const panels = document.querySelectorAll('.planet-panel');
+
+    items.forEach(item => {
+        item.addEventListener('click', () => {
+            // Quitar activo de todos
+            items.forEach(i => i.classList.remove('active'));
+            panels.forEach(p => p.style.display = 'none');
+
+            // Activar el seleccionado
+            item.classList.add('active');
+            const planetId = item.getAttribute('data-planet');
+            document.getElementById(planetId).style.display = 'block';
+        });
+    });
+</script>
+
+</body>
+</html>

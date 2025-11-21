@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concordia // Archivo Planetario // Marte</title>
+
+    <!-- Fuente tipo consola futurista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Estilos (puedes usar los mismos que en Tierra) -->
+    <link rel="stylesheet" href="tierra2.css">
+    <link rel="stylesheet" href="tierra-db.css">
+</head>
+<body>
+
+    <!-- Header tipo consola -->
+    <header class="db-header">
+        <div class="db-header-left">
+            <span class="db-logo">CONCORDIA<span class="accent">.INC</span></span>
+            <span class="db-subtitle">ARCHIVO PLANETARIO</span>
+        </div>
+        <div class="db-header-right">
+            <span class="db-status-tag online">SISTEMA: EN LÍNEA</span>
+            <span class="db-status-tag">NODO: ATLAS-CHRONOS</span>
+        </div>
+    </header>
+
+    <main class="db-shell">
+        <!-- Sidebar: lista de cuerpos -->
+        <aside class="db-sidebar">
+            <div class="db-sidebar-title">OBJETOS REGISTRADOS</div>
+            <ul class="db-list">
+                <li class="db-list-item">
+                    <span class="code">SOL-00</span>
+                    <span>Estrella primaria</span>
+                </li>
+                <li class="db-list-item">
+                    <span class="code">SOL-03</span>
+                    <span>Tierra</span>
+                </li>
+                <li class="db-list-item">
+                    <span class="code">SOL-02</span>
+                    <span>Venus</span>
+                </li>
+                <li class="db-list-item active">
+                    <span class="code">SOL-04</span>
+                    <span>Marte</span>
+                </li>
+            </ul>
+
+            <div class="db-sidebar-block">
+                <div class="db-sidebar-title">RESUMEN RÁPIDO</div>
+                <ul class="db-meta-list">
+                    <li><span>CLASE:</span><span>Planeta rocoso</span></li>
+                    <li><span>ESTADO:</span><span>Frío / Potencial colonial</span></li>
+                    <li><span>ATMÓSFERA:</span><span>CO₂ tenue</span></li>
+                    <li><span>LUNAS:</span><span>Fobos y Deimos</span></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Zona principal -->
+        <section class="db-main">
+
+            <!-- Breadcrumb / título -->
+            <div class="db-breadcrumb">
+                <a href="archivo-planetario.html"><span>RAÍZ</span></a>
+                <span>/</span>
+                <a href="sistema-solar.html"><span>SISTEMA SOLAR</span></a>
+                <span>/</span>
+                <a href="marte-basededatos.html"><span class="accent">MARTE</span></a>
+                <span class="db-id">ID: SOL-04</span>
+            </div>
+
+            <!-- Panel superior: descripción + holograma -->
+            <div class="db-grid db-grid-top">
+                <!-- Panel de datos descriptivos -->
+                <section class="db-panel">
+                    <h1 class="db-panel-title">MARTE // SOL-04</h1>
+                    <p class="db-panel-text">
+                        Cuarto planeta del sistema Sol-00. Mundo rocoso, frío y de atmósfera muy tenue,
+                        con evidencias de agua líquida en el pasado y depósitos de hielo en la actualidad.
+                        Para Concordia, Marte es un laboratorio estratégico para terraformación,
+                        hábitats cerrados y expansión extracontinental de la humanidad.
+                    </p>
+
+                    <h2 class="db-section-title">FICHA PLANETARIA BÁSICA</h2>
+                    <div class="db-table">
+                        <div class="row">
+                            <span>Tipo</span><span>Terrestre / Frío</span>
+                        </div>
+                        <div class="row">
+                            <span>Radio medio</span><span>≈ 3,390 km</span>
+                        </div>
+                        <div class="row">
+                            <span>Masa</span><span>6.42 × 10²³ kg</span>
+                        </div>
+                        <div class="row">
+                            <span>Periodo orbital</span><span>687 días terrestres</span>
+                        </div>
+                        <div class="row">
+                            <span>Periodo de rotación</span><span>24 h 37 min</span>
+                        </div>
+                        <div class="row">
+                            <span>Temperatura media</span><span>≈ −63 °C (superficie)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel holográfico -->
+                <section class="db-panel db-panel-holo">
+                    <h2 class="db-section-title">VISUALIZACIÓN HOLOGRÁFICA</h2>
+                    <div class="planet-holo">
+                        <div class="planet-orbit"></div>
+                        <div class="planet-core"></div>
+                        <div class="planet-glow"></div>
+                    </div>
+
+                    <div class="db-meter-group">
+                        <div class="db-meter">
+                            <span>ESTABILIDAD CLIMÁTICA</span>
+                            <div class="bar">
+                                <div class="fill warn" style="width: 35%;"></div>
+                            </div>
+                            <span class="value">35% // Ambiente extremo, baja presión</span>
+                        </div>
+                        <div class="db-meter">
+                            <span>POTENCIAL BIÓSFERA / SUBSUELO</span>
+                            <div class="bar">
+                                <div class="fill good" style="width: 45%;"></div>
+                            </div>
+                            <span class="value">45% // Posible vida microbiana pasada o oculta</span>
+                        </div>
+                        <div class="db-meter">
+                            <span>INTERÉS TECNO-CIVIL</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 95%;"></div>
+                            </div>
+                            <span class="value">95% // Nodo clave de colonización Concordia</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Panel inferior: características -->
+            <div class="db-grid db-grid-bottom">
+                <section class="db-panel">
+                    <h2 class="db-section-title">COMPONENTES CLAVE</h2>
+                    <ul class="db-bullets">
+                        <li>
+                            <span class="tag">SUPERFICIE</span>
+                            Desiertos rojizos, casquetes polares de hielo y gigantescos cañones
+                            como Valles Marineris; huellas visibles de ríos y lagos antiguos.
+                        </li>
+                        <li>
+                            <span class="tag">ATMÓSFERA</span>
+                            Compuesta principalmente por dióxido de carbono, muy tenue; protección limitada
+                            frente a radiación y micrometeoritos.
+                        </li>
+                        <li>
+                            <span class="tag">HIDROLOGÍA</span>
+                            Agua principalmente en forma de hielo en polos y subsuelo; zona de estudio
+                            prioritaria para Concordia y misiones humanas.
+                        </li>
+                        <li>
+                            <span class="tag">ROL EN CONCORDIA</span>
+                            Banco de pruebas para eco-domos, ciudades presurizadas y tecnologías
+                            de terraformación gradual.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="db-panel db-log">
+                    <h2 class="db-section-title">REGISTRO DE EVENTOS RECIENTES</h2>
+                    <div class="db-log-list">
+                        <div class="log-line">
+                            <span class="time">[ATX-25.102]</span>
+                            <span>Despliegue de nuevos sensores sísmicos en región ecuatorial.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.089]</span>
+                            <span>Confirmación de depósitos de hielo subsuperficial en latitudes medias.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.071]</span>
+                            <span>Simulación de hábitat Concordia tipo C-3 aprobada para pruebas en órbita marciana.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="time">[ATX-25.060]</span>
+                            <span>Revisión de riesgos por tormentas de polvo globales y mitigación para colonias futuras.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="db-footer">
+        <span>© 2025 Concordia Inc. // Módulo Atlas Chronos</span>
+        <span>Acceso nivel: <span class="accent">CUSTODIO-β</span></span>
+    </footer>
+
+</body>
+</html>

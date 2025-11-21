@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c3e50;
+    padding: 1rem 2rem;
+    color: #fff;
+}
+
+header .logo {
+    font-size: 1.8rem;        /* un poco más grande */
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    letter-spacing: 2px;      /* espaciado entre letras */
+    text-transform: uppercase;/* convierte a mayúsculas */
+    transition: color 0.3s ease;
+}
+
+header .logo:hover {
+    color: #f39c12;           /* efecto hover en naranja */
+}
+
+nav a {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #f39c12;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #f39c12;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+
+.hero {
+    background: url('landspace.jpg') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+
+.about {
+color:black;
+text-align: left;
+padding: 2em;
+}
+
+footer {
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Ocultar menú en móviles */
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #2c3e50;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+

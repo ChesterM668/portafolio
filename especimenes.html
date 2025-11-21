@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concordia landscape</title>
+    <link rel="stylesheet" href="concordiastyle.css">
+    <link rel="stylesheet" href="especimenes.css">
+</head>
+<body>
+    <header class="container">
+    <a href="concordia.html" class="logo">Concordia</a>
+    <nav class="nav-links">
+        <a href="descipcion.html">Descripción</a>
+        <a href="sistemas.html">Sistemas</a>
+        <a href="">Acerca de</a>
+        <a href="especimenes.html">Especímenes</a>
+    </nav>
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main>
+  <section class="especimenes">
+    <h2>Especímenes</h2>
+    <div class="grid-especimenes">
+        <article class="card">
+            <img src="img/ave.jpg" alt="Ave de Concordia">
+            <h3>V-16</h3>
+            <p>Una gran diversidad de aves habita en los paisajes de Concordia, representando la riqueza natural.</p>
+        </article>
+
+        <article class="card">
+            <img src="img/flor.jpg" alt="Flor de Concordia">
+            <h3>V   -49</h3>
+            <p>La flora local incluye especies endémicas que aportan equilibrio y belleza al ecosistema.</p>
+        </article>
+
+        <article class="card">
+            <img src="img/mamifero.jpg" alt="Mamífero de Concordia">
+            <h3>V-61</h3>
+            <p>Los mamíferos de la región son clave para la conservación y el estudio de la biodiversidad.</p>
+        </article>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Concordia. Todos los derechos reservados.</p>
+    <nav>
+        <a href="#">Política de privacidad</a> |
+        <a href="#">Contacto</a> |
+        <a href="#">Mapa del sitio</a>
+    </nav>
+</footer>
+
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+        nav.classList.toggle('active');
+    });
+</script>
+
+
+</body>
+</html>

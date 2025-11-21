@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concordia landscape</title>
+    <link rel="stylesheet" href="concordiastyle.css">
+    <link rel="stylesheet" href="descripcion .css">
+</head>
+<body>
+    <header class="container">
+    <a href="concordia.html" class="logo">Concordia</a>
+    <nav class="nav-links">
+        <a href="descipcion.html">Descripción</a>
+        <a href="sistemas.html">Sistemas</a>
+        <a href="">Acerca de</a>
+        <a href="especimenes.html">Especímenes</a>
+    </nav>
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main>
+     <section class="hero">
+        <h1>Bienvenido a la Concordia</h1>
+        <p>Explora nuestros sistemas y especímenes únicos.</p>
+    </section>
+
+   <section class="descripcion">
+    <h2>Descripción</h2>
+    <p>
+        Concordia es el principio central y el nombre fundacional de la organización encargada de guiar a la humanidad después del Gran Umbral. En el universo narrativo, Concordia es mucho más que una institución: es un paradigma civilizatorio, una filosofía de orden y un mecanismo de estabilización humana.
+    </p>
+    <p>
+        Concordia es la sincronía dinámica entre conciencia, sociedad y futuro, mediante la cual la humanidad reorganiza su existencia alrededor de la estabilidad, la cooperación funcional y la expansión sostenible de la inteligencia.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Concordia. Todos los derechos reservados.</p>
+    <nav>
+        <a href="#">Política de privacidad</a> |
+        <a href="#">Contacto</a> |
+        <a href="#">Mapa del sitio</a>
+    </nav>
+</footer>
+
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+        nav.classList.toggle('active');
+    });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concordia // Archivo Planetario</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="concordia-db.css">
+</head>
+<body>
+
+<header class="db-header">
+  <div class="db-header-left">
+    <span class="db-logo">CONCORDIA</span>
+    <span class="db-subtitle">ARCHIVO PLANETARIO // SISTEMAS</span>
+  </div>
+  <div class="db-header-right">
+    <span class="db-status-tag online">MÓDULO: ATLAS-CHRONOS</span>
+    <span class="db-status-tag">MODO: LECTURA</span>
+  </div>
+</header>
+
+<main class="db-shell">
+
+  <!-- Sidebar: sistemas -->
+  <aside class="db-sidebar">
+    <div class="db-sidebar-title">SISTEMAS REGISTRADOS</div>
+    <ul class="db-list db-list-systems">
+      <li class="db-list-item active" data-system="SYS-SOL">
+        <span class="code">SYS-SOL</span>
+        <span>Sistema Solar</span>
+      </li>
+      <li class="db-list-item" data-system="SYS-TRAPPIST">
+        <span class="code">SYS-TRAPPIST</span>
+        <span>TRAPPIST-1</span>
+      </li>
+      <li class="db-list-item" data-system="SYS-ALPHA">
+        <span class="code">SYS-ALPHA</span>
+        <span>Alpha Centauri</span>
+      </li>
+    </ul>
+
+    <div class="db-sidebar-block">
+      <div class="db-sidebar-title">RESUMEN SISTEMA</div>
+      <ul class="db-meta-list">
+        <li><span>ESTRELLA:</span><span id="meta-star">Sol</span></li>
+        <li><span>PLANETAS:</span><span id="meta-planets">8</span></li>
+        <li><span>HABITABLES:</span><span id="meta-habitable">1 confirmado</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Panel principal -->
+  <section class="db-main">
+    <div class="db-breadcrumb">
+      <span>RAÍZ /</span>
+      <span class="accent" id="crumb-system-name">SISTEMA SOLAR</span>
+      <span class="db-id" id="crumb-system-code">ID: SYS-SOL</span>
+    </div>
+
+    <!-- Panel de info del sistema -->
+    <section class="db-panel">
+      <h1 class="db-panel-title" id="system-title">SISTEMA SOLAR // SYS-SOL</h1>
+      <p class="db-panel-text" id="system-description">
+        Sistema estelar de tipo G2V, con una estrella primaria llamada Sol y una
+        familia de planetas rocosos, gigantes gaseosos y otros cuerpos menores.
+        Es el sistema originario de la humanidad y foco principal de Concordia.
+      </p>
+
+      <h2 class="db-section-title">DATOS GENERALES</h2>
+      <div class="db-table" id="system-table">
+        <!-- Aquí JS va a inyectar filas -->
+      </div>
+    </section>
+
+    <!-- Panel de selección de planetas -->
+    <section class="db-panel" style="margin-top: 1rem;">
+      <h2 class="db-section-title">PLANETAS / EXOPLANETAS REGISTRADOS</h2>
+      <p class="db-panel-text" id="planets-intro">
+        Selecciona un planeta o exoplaneta para acceder a su ficha detallada en el Archivo Planetario de Concordia.
+      </p>
+
+      <div class="db-table" id="planets-table">
+        <!-- Aquí JS va a inyectar la tabla de planetas según el sistema -->
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<footer class="db-footer">
+  <span>© 2025 Concordia Inc. // Archivo Planetario</span>
+  <span>Vista: <span class="accent">SISTEMAS</span></span>
+</footer>
+
+<!-- Script para cambiar la información al seleccionar sistema -->
+<script>
+  // 1. Datos de cada sistema
+  const systemsData = {
+    "SYS-SOL": {
+      name: "SISTEMA SOLAR",
+      code: "SYS-SOL",
+      star: "Sol (G2V)",
+      planets: "8 planetas principales",
+      habitable: "1 confirmado (Tierra)",
+      description: "Sistema estelar formado por la estrella Sol y una familia de planetas, lunas y cuerpos menores. Es el origen de la humanidad y el laboratorio base de Concordia.",
+      table: [
+        ["Tipo de estrella", "Enana amarilla (G2V)"],
+        ["Edad aproximada", "≈ 4.6 mil millones de años"],
+        ["Número de planetas", "8"],
+        ["Cinturones", "Cinturón de asteroides y Cinturón de Kuiper"],
+        ["Relevancia Concordia", "Máxima prioridad civilizatoria y de preservación"]
+      ]
+    },
+    "SYS-TRAPPIST": {
+      name: "TRAPPIST-1",
+      code: "SYS-TRAPPIST",
+      star: "Enana ultrafría TRAPPIST-1",
+      planets: "7 planetas tipo terrestre",
+      habitable: "3 en zona habitable teórica",
+      description: "Sistema compacto con siete planetas de tamaño similar a la Tierra. Varios de ellos se ubican en la zona habitable teórica, lo que lo convierte en objetivo estratégico de observación.",
+      table: [
+        ["Tipo de estrella", "Enana ultrafría M8V"],
+        ["Distancia a Sol-00", "≈ 40 años luz"],
+        ["Planetas", "7, todos rocosos"],
+        ["Zona habitable", "Tres candidatos principales"],
+        ["Relevancia Concordia", "Alta, potencial para biomarcadores remotos"]
+      ]
+    },
+    "SYS-ALPHA": {
+      name: "ALPHA CENTAURI",
+      code: "SYS-ALPHA",
+      star: "Sistema múltiple (A, B, Proxima)",
+      planets: "Múltiples candidatos alrededor de Proxima",
+      habitable: "1 candidato de interés (Proxima b)",
+      description: "Sistema estelar múltiple más cercano a Sol-00. Proxima Centauri alberga exoplanetas en zona potencialmente habitable, clave para futuros corredores interestelares de Concordia.",
+      table: [
+        ["Componentes", "Alpha Centauri A, B y Proxima"],
+        ["Distancia a Sol-00", "≈ 4.37 años luz"],
+        ["Planetas relevantes", "Proxima b y otros candidatos"],
+        ["Entorno", "Alta radiación estelar en algunos sectores"],
+        ["Relevancia Concordia", "Nodo de paso para expansión interestelar"]
+      ]
+    }
+  };
+
+  // 2. Datos de planetas / exoplanetas por sistema
+  // href: pon aquí el nombre de los archivos de detalle (los puedes ir creando después)
+  const planetsData = {
+    "SYS-SOL": [
+      ["SOL-01", "Mercurio // Terrestre / Rocoso // No habitable", "mercurio-basededatos.html"],
+      ["SOL-02", "Venus // Terrestre / Denso // No habitable (invernadero extremo)", "venus-basededatos.html"],
+      ["SOL-03", "Tierra // Terrestre / Habitable // Origen de Concordia", "tierra-basededatos.html"],
+      ["SOL-04", "Marte // Terrestre / Frío // Potencial colonial", "marte-basededatos.html"],
+      ["SOL-05", "Júpiter // Gigante gaseoso // Nodo gravitacional clave", "jupiter-basededatos.html"],
+      ["SOL-06", "Saturno // Gigante gaseoso // Sistemas de anillos complejos", "saturno-basededatos.html"],
+      ["SOL-07", "Urano // Gigante helado // Inclinación extrema del eje", "urano-basededatos.html"],
+      ["SOL-08", "Neptuno // Gigante helado // Vientos supersónicos", "neptuno-basededatos.html"]
+    ],
+    "SYS-TRAPPIST": [
+      ["TR-1b", "TRAPPIST-1 b // Rocoso // Muy cercano a la estrella", "#"],
+      ["TR-1c", "TRAPPIST-1 c // Rocoso // Interior a la zona habitable", "#"],
+      ["TR-1d", "TRAPPIST-1 d // Candidato en borde interno de zona habitable", "#"],
+      ["TR-1e", "TRAPPIST-1 e // En zona habitable, prioridad alta", "#"],
+      ["TR-1f", "TRAPPIST-1 f // En zona habitable, posible océano global", "#"],
+      ["TR-1g", "TRAPPIST-1 g // Exterior, aún en estudio", "#"],
+      ["TR-1h", "TRAPPIST-1 h // Exterior frío, objeto de interés teórico", "#"]
+    ],
+    "SYS-ALPHA": [
+      ["AC-PROX-b", "Proxima b // Exoplaneta rocoso // En zona habitable", "#"],
+      ["AC-PROX-c", "Proxima c // Exoplaneta masivo // Órbita más lejana", "#"],
+      ["AC-A-CAND", "Candidato en Alpha Centauri A // No confirmado", "#"],
+      ["AC-B-CAND", "Candidato en Alpha Centauri B // No confirmado", "#"]
+    ]
+  };
+
+  // 3. Referencias a elementos del DOM
+  const systemItems = document.querySelectorAll(".db-list-systems .db-list-item");
+  const titleEl = document.getElementById("system-title");
+  const descEl = document.getElementById("system-description");
+  const tableEl = document.getElementById("system-table");
+  const crumbNameEl = document.getElementById("crumb-system-name");
+  const crumbCodeEl = document.getElementById("crumb-system-code");
+  const metaStarEl = document.getElementById("meta-star");
+  const metaPlanetsEl = document.getElementById("meta-planets");
+  const metaHabitableEl = document.getElementById("meta-habitable");
+  const planetsTableEl = document.getElementById("planets-table");
+  const planetsIntroEl = document.getElementById("planets-intro");
+
+  function renderTable(rows) {
+    tableEl.innerHTML = "";
+    rows.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<span>${label}</span><span>${value}</span>`;
+      tableEl.appendChild(row);
+    });
+  }
+
+  function renderPlanets(systemId) {
+    const planets = planetsData[systemId] || [];
+    planetsTableEl.innerHTML = "";
+
+    // Encabezado
+    const header = document.createElement("div");
+    header.className = "row";
+    header.innerHTML = "<span>ID</span><span>Designación / Tipo / Estado</span>";
+    planetsTableEl.appendChild(header);
+
+    if (planets.length === 0) {
+      const emptyRow = document.createElement("div");
+      emptyRow.className = "row";
+      emptyRow.innerHTML = "<span>—</span><span>Sin planetas registrados en este módulo.</span>";
+      planetsTableEl.appendChild(emptyRow);
+      planetsIntroEl.textContent = "No hay planetas o exoplanetas registrados para este sistema en este módulo.";
+      return;
+    }
+
+    planetsIntroEl.textContent = "Selecciona un planeta o exoplaneta para acceder a su ficha detallada en el Archivo Planetario de Concordia.";
+
+    // Filas clicables
+    planets.forEach(([id, label, href]) => {
+      const link = document.createElement("a");
+      link.className = "row row-link";
+      link.href = href || "#";
+      link.innerHTML = `<span>${id}</span><span>${label}</span>`;
+      planetsTableEl.appendChild(link);
+    });
+  }
+
+  // 4. Manejador de clic para cambiar sistema
+  systemItems.forEach(item => {
+    item.addEventListener("click", () => {
+      const systemId = item.dataset.system;
+      const data = systemsData[systemId];
+      if (!data) return;
+
+      // Quitar "active" anterior y poner en el nuevo
+      systemItems.forEach(el => el.classList.remove("active"));
+      item.classList.add("active");
+
+      // Actualizar textos principales
+      titleEl.textContent = `${data.name} // ${data.code}`;
+      descEl.textContent = data.description;
+
+      // Breadcrumb
+      crumbNameEl.textContent = data.name;
+      crumbCodeEl.textContent = `ID: ${data.code}`;
+
+      // Resumen lateral
+      metaStarEl.textContent = data.star;
+      metaPlanetsEl.textContent = data.planets;
+      metaHabitableEl.textContent = data.habitable;
+
+      // Tabla de datos generales
+      renderTable(data.table);
+
+      // Tabla de planetas/exoplanetas
+      renderPlanets(systemId);
+    });
+  });
+
+  // 5. Render inicial (Sistema Solar por defecto)
+  renderTable(systemsData["SYS-SOL"].table);
+  renderPlanets("SYS-SOL");
+</script>
+
+</body>
+</html>

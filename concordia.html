@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concordia landscape</title>
+    <link rel="stylesheet" href="concordiastyle.css">
+</head>
+<body>
+    <header class="container">
+    <a href="concordia.html" class="logo">Concordia</a>
+    <nav class="nav-links">
+        <a href="descipcion.html">Descripción</a>
+        <a href="sistemas.html">Sistemas</a>
+        <a href="">Acerca de</a>
+        <a href="especimenes.html">Especímenes</a>
+    </nav>
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Bienvenido a la Concordia</h1>
+        <p>Explora nuestros sistemas y especímenes únicos.</p>
+    </section>
+
+    <section class="about">
+        <h2>Acerca de Concordia</h2>
+        <p>Concordia es un espacio dedicado a la investigación y preservación conocimiento.</p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Concordia. Todos los derechos reservados.</p>
+    <nav>
+        <a href="#">Política de privacidad</a> |
+        <a href="#">Contacto</a> |
+        <a href="#">Mapa del sitio</a>
+    </nav>
+</footer>
+
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+        nav.classList.toggle('active');
+    });
+</script>
+
+
+</body>
+</html>
