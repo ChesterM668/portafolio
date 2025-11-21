@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Servicios — David</title>
+  <meta name="description" content="Servicios profesionales de desarrollo web, UI/UX, consultoría, mantenimiento y branding por David." />
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <!-- Estilos globales del sitio -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos específicos de la página Services (no rompen tu CSS) -->
+  <style>
+    :root{ --accent:#bb7744; }
+    .page{ padding-top: 10rem; background:#0b0b0b; }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 0 9%; }
+
+    .title{ font-size: 4rem; font-weight: 800; margin-bottom: .8rem; }
+    .subtitle{ color:#b7b7b7; font-size: 1.6rem; max-width: 70ch; }
+
+    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .card{ background:#121212; border:1px solid #232323; border-radius: 18px; padding: 2.2rem; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,.35); border-color:#2f2f2f; }
+    .card h3{ font-size: 2.2rem; margin: .6rem 0; }
+    .card p{ color:#cfcfcf; font-size: 1.4rem; }
+    .chip{ display:inline-flex; align-items:center; gap:.6rem; padding:.6rem 1rem; font-size:1.2rem; border:1px solid #262626; border-radius: 999px; color:#dcdcdc; margin:.4rem .4rem 0 0; background:#151515; }
+    .chip i{ color:var(--accent) }
+
+    /* Precios */
+    .pricing{ margin-top: 5rem; }
+    .pricing .grid{ grid-template-columns: repeat(3, 1fr); }
+    .price-card{ background:#121212; border:1px solid #232323; border-radius: 18px; padding: 2.2rem; position:relative; overflow:hidden; }
+    .price-card.popular{ border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .badge{ position:absolute; top:1.2rem; right:1.2rem; background:var(--accent); color:#000; font-weight:800; font-size:1.2rem; padding:.4rem .8rem; border-radius:999px }
+    .price{ font-size:3rem; font-weight:900; margin:.6rem 0 1.4rem }
+    .list{ display:grid; gap:.8rem; margin:1.2rem 0 1.6rem }
+    .list li{ display:flex; align-items:flex-start; gap:.8rem; font-size:1.4rem; color:#d6d6d6 }
+    .list li i{ color:var(--accent); margin-top:.2rem }
+    .btn-primary{ display:inline-flex; align-items:center; gap:.6rem; background:#000; border:2px solid var(--accent); color:var(--accent); padding:1rem 1.6rem; border-radius:12px; font-weight:700; transition:all .25s ease; }
+    .btn-primary:hover{ background:var(--accent); color:#000; transform: translateY(-2px); box-shadow: 0 0 20px rgba(187,119,68,.55) }
+
+    /* Proceso */
+    .process{ margin-top:5rem; }
+    .steps{ display:grid; grid-template-columns: repeat(4, 1fr); gap:1.6rem; }
+    .step{ background:#111; border:1px solid #232323; border-radius:16px; padding:1.6rem }
+    .step b{ display:block; font-size:1.6rem; margin-bottom:.4rem }
+    .step span{ color:#bdbdbd; font-size:1.3rem }
+
+    /* FAQ */
+    .faq{ margin-top:5rem; display:grid; grid-template-columns:1fr 1fr; gap:1.6rem }
+    details{ background:#121212; border:1px solid #232323; border-radius:12px; padding:1.4rem 1.6rem }
+    details summary{ cursor:pointer; font-size:1.6rem; font-weight:700 }
+    details p{ margin-top:.8rem; color:#d0d0d0; font-size:1.4rem }
+
+    /* CTA */
+    .cta{ margin:5rem 0 6rem; background:linear-gradient(135deg, rgba(187,119,68,.18), rgba(187,119,68,0)); border:1px solid #232323; border-radius:18px; padding:2.2rem }
+    .cta h3{ font-size:2.2rem; margin:.4rem 0 }
+    .cta p{ color:#d0d0d0; font-size:1.4rem }
+    .cta .row{ display:flex; gap:1rem; margin-top:1.2rem; flex-wrap:wrap }
+
+    @media (max-width: 1000px){
+      .grid, .pricing .grid{ grid-template-columns: 1fr 1fr; }
+      .steps{ grid-template-columns: 1fr 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px){
+      .grid, .pricing .grid, .steps{ grid-template-columns: 1fr; }
+      .title{ font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header reutiliza tu CSS global (style.css) -->
+  <header>
+    <a href="index.html" class="logo">David</a>
+    <button id="menuToggle" aria-label="Abrir menú" style="background:transparent;color:#fff;font-size:2.2rem;display:none">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <nav id="mainNav" aria-label="Principal">
+      <a href="index.html">Home</a>
+      <a href="#" class="active">Services</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="container">
+      <h1 class="title">Servicios</h1>
+      <p class="subtitle">Soluciones a medida con foco en rendimiento, accesibilidad y mantenimiento a largo plazo. Código limpio, entregables claros y comunicación directa.</p>
+
+      <!-- Tarjetas de servicios -->
+      <div class="grid" aria-label="Servicios principales">
+        <article class="card">
+          <i class="fa-solid fa-code" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>Desarrollo Web</h3>
+          <p>Front‑end moderno (HTML, CSS, JS) y componentes reutilizables. Integración con APIs y buenas prácticas SEO.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> SPA / Páginas estáticas</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Optimización Lighthouse</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <i class="fa-solid fa-object-group" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>UI/UX & Prototipado</h3>
+          <p>Diseños claros y responsivos. Wireframes, prototipos y guías visuales consistentes.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> Diseño responsive</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Accesibilidad (WCAG)</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <i class="fa-solid fa-screwdriver-wrench" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>Mantenimiento & Soporte</h3>
+          <p>Mejoras continuas, auditorías, fix de bugs y planes de soporte con SLA.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> Auditorías de rendimiento</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Monitoreo básico</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <i class="fa-solid fa-lightbulb" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>Estrategia & SEO</h3>
+          <p>Arquitectura de información, contenidos y métricas orientadas a objetivos.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> Investigación de palabras clave</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Core Web Vitals</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <i class="fa-solid fa-pen-nib" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>Branding Básico</h3>
+          <p>Paleta, tipografía y piezas esenciales listas para uso en web y RRSS.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> Logo simple</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Kit social</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <i class="fa-solid fa-shield-halved" style="font-size:2.6rem;color:var(--accent)"></i>
+          <h3>Accesibilidad & Seguridad</h3>
+          <p>Buenas prácticas WCAG y medidas básicas contra XSS/CSRF/Headers.</p>
+          <div>
+            <span class="chip"><i class="fa-solid fa-check"></i> Auditoría A11y</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> Recomendaciones OWASP</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Precios -->
+      <section class="pricing" aria-label="Planes de precios">
+        <div class="grid">
+          <article class="price-card">
+            <h3>Básico</h3>
+            <div class="price">$4,500 MXN</div>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Landing page 1 sección</li>
+              <li><i class="fa-solid fa-check"></i> Responsive + SEO básico</li>
+              <li><i class="fa-solid fa-check"></i> Entrega en 5–7 días</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Elegir plan <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="price-card popular">
+            <span class="badge">Más elegido</span>
+            <h3>Pro</h3>
+            <div class="price">$9,900 MXN</div>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> Sitio 3–5 secciones</li>
+              <li><i class="fa-solid fa-check"></i> Animaciones sutiles</li>
+              <li><i class="fa-solid fa-check"></i> Integración básica de formulario</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Elegir plan <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="price-card">
+            <h3>Escala</h3>
+            <div class="price">Desde $16,000 MXN</div>
+            <ul class="list">
+              <li><i class="fa-solid fa-check"></i> CMS/API/SSR a medida</li>
+              <li><i class="fa-solid fa-check"></i> Optimización avanzada</li>
+              <li><i class="fa-solid fa-check"></i> QA y soporte ampliado</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Solicitar cotización <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Proceso -->
+      <section class="process" aria-label="Proceso de trabajo">
+        <h2 class="title" style="font-size:3rem; margin-bottom:1.2rem">Proceso</h2>
+        <div class="steps">
+          <div class="step"><b>1. Descubrimiento</b><span>Objetivos, público y alcance.</span></div>
+          <div class="step"><b>2. Prototipo</b><span>Wireframes y estilos.</span></div>
+          <div class="step"><b>3. Desarrollo</b><span>Implementación iterativa.</span></div>
+          <div class="step"><b>4. Entrega</b><span>QA, deploy y soporte.</span></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" aria-label="Preguntas frecuentes">
+        <details>
+          <summary>¿Cómo iniciamos un proyecto?</summary>
+          <p>Agendamos una llamada de 20–30 minutos para aclarar objetivos, alcance y tiempos. Después, te envío una propuesta con hitos y costos.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesitas de mí?</summary>
+          <p>Logo, paleta si la tienes, contenidos base (texto/fotos) y referencias de estilo. Si no, yo puedo proponer todo.</p>
+        </details>
+        <details>
+          <summary>¿Incluye hosting o dominio?</summary>
+          <p>Puedo gestionarlos y configurarlos, pero el cobro del servicio es externo (p.ej. Netlify, Vercel, Hostings tradicionales).</p>
+        </details>
+        <details>
+          <summary>¿Emites factura?</summary>
+          <p>Sí, con datos fiscales en México. Se requiere anticipo para iniciar.</p>
+        </details>
+      </section>
+
+      <!-- CTA final -->
+      <section class="cta" id="contact">
+        <span class="chip"><i class="fa-solid fa-envelope"></i> ¿Listo para empezar?</span>
+        <h3>Hablemos de tu proyecto</h3>
+        <p>Cuéntame qué necesitas y te propongo la mejor ruta: desde una landing rápida hasta un sitio a medida.</p>
+        <div class="row">
+          <a class="btn-primary" href="mailto:contacto@tu-dominio.com"><i class="fa-solid fa-paper-plane"></i> Enviar correo</a>
+          <a class="btn-primary" href="https://wa.me/525500000000" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // Menú móvil (coherente con index.html)
+    const menuBtn = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    const mq = window.matchMedia('(max-width: 995px)');
+    function handleMQ(e){
+      menuBtn.style.display = e.matches ? 'block' : 'none';
+      if(!e.matches){ nav.classList.remove('active'); }
+    }
+    handleMQ(mq); mq.addEventListener('change', handleMQ);
+    menuBtn?.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', nav.classList.contains('active'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — David</title>
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Tu CSS (usa el que te corregí) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Color del tema en móviles -->
+  <meta name="theme-color" content="#000000" />
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">David</a>
+
+    <!-- Botón hamburguesa (móvil) -->
+    <button id="menuToggle" aria-label="Abrir menú" style="background:transparent;color:#fff;font-size:2.2rem;display:none">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav id="mainNav" aria-label="Principal">
+      <a href="#" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="home" id="home">
+    <div class="home-img">
+      <!-- Reemplaza por tu imagen -->
+      <img src="fondo.png" alt="Foto/ilustración de David" loading="lazy" />
+    </div>
+
+    <div class="home-content">
+      <h1>¡Hola!, soy <span>David</span></h1>
+
+      <!-- El texto “typing” lo maneja el CSS con ::before -->
+      <h3 class="typing-text">soy un <span></span></h3>
+
+      <p>
+        Desarrollador con enfoque en experiencias web modernas, accesibles y de alto rendimiento.
+        Me gusta construir interfaces limpias, animaciones sutiles y sistemas escalables.
+      </p>
+
+      <div class="social-icons" aria-label="Redes sociales">
+        <a href="#" aria-label="LinkedIn" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" aria-label="GitHub" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="X (Twitter)" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+
+      <a href="#contact" class="btn">Hire me</a>
+    </div>
+  </section>
+
+  <script>
+    // Mostrar/ocultar menú en móvil
+    const menuBtn = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+
+    // Mostrar botón hamburguesa solo cuando el CSS colapsa el nav (<=995px)
+    const mq = window.matchMedia('(max-width: 995px)');
+    function handleMQ(e){
+      menuBtn.style.display = e.matches ? 'block' : 'none';
+      if(!e.matches){ nav.classList.remove('active'); }
+    }
+    handleMQ(mq);
+    mq.addEventListener('change', handleMQ);
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', nav.classList.contains('active'));
+    });
+  </script>
+</body>
+</html>
+x
